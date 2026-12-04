@@ -1,2 +1,157 @@
-body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
-button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+:root {
+  --verde: #1f9d55;
+  --verde-claro: #e6f6ec;
+  --rojo: #c0392b;
+  --rojo-claro: #fdecea;
+  --texto: #1f2933;
+  --gris: #6b7280;
+  --borde: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  color: var(--texto);
+  background: #f9fafb;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+.subtitulo {
+  color: var(--gris);
+  margin: 0;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 130px;
+  justify-content: space-between;
+}
+
+.tarjeta .hora {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.tarjeta .estado {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tarjeta.libre {
+  border-color: var(--verde);
+  background: var(--verde-claro);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta.libre:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(31, 157, 85, 0.2);
+}
+
+.tarjeta.libre .estado {
+  color: var(--verde);
+}
+
+.tarjeta.ocupada {
+  border-color: var(--rojo);
+  background: var(--rojo-claro);
+}
+
+.tarjeta.ocupada .estado {
+  color: var(--rojo);
+}
+
+.tarjeta.ocupada .equipo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.boton-liberar {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-liberar:hover {
+  background: #a93226;
+}
+
+.resumen {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.dato {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.numero {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.etiqueta {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.tarjeta:focus-visible,
+.boton-liberar:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+  .resumen {
+    grid-template-columns: 1fr;
+  }
+}

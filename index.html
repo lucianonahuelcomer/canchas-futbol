@@ -2,14 +2,38 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi proyecto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alquiler de canchas de fútbol 5</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Mi proyecto ya está en internet</h1>
-  <p id="mensaje">Todavía no apretaste el botón.</p>
-  <button id="boton">Apretame</button>
+  <header>
+    <h1>Alquiler de canchas de fútbol 5</h1>
+    <p class="subtitulo">
+      Tocá un horario libre para reservarlo. Precio por hora:
+      <strong id="precio-hora">$ 25.000</strong>
+    </p>
+  </header>
+
+  <main>
+    <section id="grilla" class="grilla" aria-label="Horarios de la cancha"></section>
+
+    <section class="resumen" aria-label="Resumen del día">
+      <div class="dato">
+        <span class="numero" id="horas-ocupadas">0</span>
+        <span class="etiqueta">Horas ocupadas</span>
+      </div>
+      <div class="dato">
+        <span class="numero" id="horas-libres">8</span>
+        <span class="etiqueta">Horas libres</span>
+      </div>
+      <div class="dato">
+        <span class="numero" id="total-recaudado">$ 0</span>
+        <span class="etiqueta">Total recaudado</span>
+      </div>
+    </section>
+  </main>
+
   <script src="app.js"></script>
 </body>
 </html>
