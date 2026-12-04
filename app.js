@@ -10,6 +10,8 @@ const horasOcupadas = document.getElementById("horas-ocupadas");
 const horasLibres = document.getElementById("horas-libres");
 const totalRecaudado = document.getElementById("total-recaudado");
 const precioHora = document.getElementById("precio-hora");
+const botonCerrar = document.getElementById("cerrar-dia");
+const mensajeCierre = document.getElementById("mensaje-cierre");
 
 function formatearPesos(monto) {
   return "$ " + monto.toLocaleString("es-AR");
@@ -56,15 +58,43 @@ function reservar(hora) {
     return;
   }
 
+  mensajeCierre.textContent = "";
   reservas[hora] = nombre;
   guardarReservas();
   dibujar();
 }
 
 function liberar(hora) {
+  mensajeCierre.textContent = "";
   delete reservas[hora];
   guardarReservas();
   dibujar();
+}
+
+function cerrarDia() {
+  const ocupadas = Object.keys(reservas).length;
+  const total = ocupadas * PRECIO_HORA;
+
+  if (ocupadas === 0) {
+    mensajeCierre.textContent = "No hay reservas para cerrar.";
+    return;
+  }
+
+  const confirmado = confirm(
+    "¿Cerrar el día? Se liberan todas las reservas.\nTotal recaudado: " + formatearPesos(total)
+  );
+
+  if (!confirmado) {
+    return;
+  }
+
+  HORARIOS.forEach(function (hora) {
+    delete reservas[hora];
+  });
+
+  guardarReservas();
+  dibujar();
+  mensajeCierre.textContent = "Día cerrado. Total recaudado: " + formatearPesos(total);
 }
 
 function dibujar() {
@@ -122,6 +152,8 @@ function dibujar() {
   horasLibres.textContent = libres;
   totalRecaudado.textContent = formatearPesos(ocupadas * PRECIO_HORA);
 }
+
+botonCerrar.addEventListener("click", cerrarDia);
 
 precioHora.textContent = formatearPesos(PRECIO_HORA);
 dibujar();

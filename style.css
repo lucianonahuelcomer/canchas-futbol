@@ -144,8 +144,36 @@ h1 {
   font-size: 0.9rem;
 }
 
+.acciones {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.boton-cerrar {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #374151;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-cerrar:hover {
+  background: #1f2937;
+}
+
+.mensaje-cierre {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: var(--texto);
+}
+
 .tarjeta:focus-visible,
-.boton-liberar:focus-visible {
+.boton-liberar:focus-visible,
+.boton-cerrar:focus-visible {
   outline: 3px solid #2563eb;
   outline-offset: 2px;
 }
